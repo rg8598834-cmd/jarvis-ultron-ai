@@ -1,1 +1,158 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utsho Kumar Ghosh | JARVIS ULTRON AI</title>
+<style>
+:root{--bg:#071126;--panel:#ffffff0d;--line:#ffffff1f;--text:#e8f1ff;--mute:#9fb0cc;--cyan:#23d5ff;--gold:#e7b955;--red:#ff4d5e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:17px/1.7 "Hind Siliguri",system-ui,sans-serif;padding:20px}
+main{max-width:720px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}
+.orb{width:150px;height:150px;margin:48px auto 24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 18%,#0a3a6b 55%,var(--bg) 72%);box-shadow:0 0 60px #23d5ff77,inset -12px -12px 30px #ff4d5e55;animation:p 4s ease-in-out infinite}
+@keyframes p{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+h1{text-align:center;font-size:clamp(2rem,9vw,3.2rem);line-height:1.15}
+.sub{text-align:center;color:var(--gold)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:20px;backdrop-filter:blur(12px)}
+h2{font-size:1.2rem;color:var(--cyan)}
+p{color:var(--mute)}
+button,a.btn{display:inline-block;background:none;color:var(--text);border:1px solid var(--cyan);border-radius:10px;padding:9px 16px;margin:8px 8px 0 0;font:inherit;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold)}
+.orb{width:110px;height:110px;margin:28px auto 16px}
+#wave{display:flex;justify-content:center;align-items:center;gap:5px;height:48px}
+#wave i{width:5px;height:6px;border-radius:3px;background:var(--cyan)}
+#wave.on i{animation:w .8s ease-in-out infinite}
+#wave.speak i{background:var(--gold)}
+#wave i:nth-child(3n){animation-delay:.2s}#wave i:nth-child(3n+1){animation-delay:.4s}
+@keyframes w{50%{height:42px}}
+@media(prefers-reduced-motion:reduce){#wave.on i{animation:none;height:24px}}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+button{min-height:48px;touch-action:manipulation}
+[aria-pressed=true]{background:#23d5ff33}
+#mic{width:84px;height:84px;border-radius:50%;font-size:2rem;margin:8px}
+#mic[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#log{max-height:260px;overflow-y:auto;margin:12px 0}
+#log p{padding:8px 12px;border-radius:12px;background:var(--panel);margin-top:8px;overflow-wrap:anywhere}
+#log p.me{background:#23d5ff22;color:var(--text)}
+#text{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0004;color:var(--text)}
+[hidden]{display:none!important}
+#log p{white-space:pre-wrap}
+.field{width:100%;font:inherit;font-size:16px;padding:10px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:#0004;color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+<header><strong>JARVIS ULTRON AI</strong><button id="lang">English</button></header>
+<div class="orb" aria-hidden="true"></div>
+<h1>Utsho Kumar Ghosh</h1>
+<p class="sub" data-en="IT, Web Design and Web Development">আইটি, ওয়েব ডিজাইন ও ওয়েব ডেভেলপমেন্ট</p>
+<section>
+<div class="row"><button id="mv" aria-pressed="true" data-en="Voice">ভয়েস</button><button id="mt" aria-pressed="false" data-en="Text">টেক্সট</button></div>
+<div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p id="state" role="status"></p>
+<div id="log" aria-live="polite"></div>
+<div id="voice" class="row"><button id="mic" aria-pressed="false" aria-label="Microphone">🎤</button><button id="stop" data-en="Stop">থামান</button><label><input type="checkbox" id="loop"> <span data-en="Keep conversation going">কথোপকথন চালু রাখুন</span></label></div>
+<div id="typing" class="row" hidden><input id="text" aria-label="Message"><button id="send" data-en="Send">পাঠান</button></div>
+<p id="ai" role="status"></p>
+</section>
+<section>
+<h2 data-en="Account">অ্যাকাউন্ট</h2>
+<input class="field" id="url" placeholder="Supabase Project URL">
+<input class="field" id="key" placeholder="Publishable / anon key">
+<input class="field" id="email" type="email" placeholder="Email">
+<button id="save" data-en="Save connection">সংযোগ সেভ করুন</button><button id="login" data-en="Email me a login link">ইমেইলে লগইন লিংক পাঠান</button><button id="logout" data-en="Log out">লগ আউট</button>
+<p id="auth" role="status"></p>
+</section>
+<section>
+<h2 data-en="Memory">মেমোরি</h2>
+<input class="field" id="note" maxlength="500" placeholder="যা মনে রাখতে হবে">
+<button id="remember" data-en="Remember">মনে রাখুন</button><button id="clear" data-en="Delete chat history">চ্যাট ইতিহাস মুছুন</button>
+<div id="mem"></div>
+</section>
+<section>
+<h2 data-en="About me">আমার সম্পর্কে</h2>
+<p data-en="I produce creative digital content, including video advertisements and promotional design.">আমি ভিডিও বিজ্ঞাপন ও প্রচারমূলক ডিজাইনসহ ক্রিয়েটিভ ডিজিটাল কনটেন্ট তৈরি করি।</p>
+</section>
+<section>
+<h2 data-en="Skills">দক্ষতা</h2>
+<p data-en="IT, web design, web development, video advertisements, promotional design">আইটি, ওয়েব ডিজাইন, ওয়েব ডেভেলপমেন্ট, ভিডিও বিজ্ঞাপন, প্রচারমূলক ডিজাইন</p>
+</section>
+<section>
+<h2 data-en="Contact">যোগাযোগ</h2>
+<a class="btn" href="mailto:utshoghosh1290@gmail.com" data-en="Send email">ইমেইল পাঠান</a>
+<button id="copy" data-en="Copy page link">পেজের লিংক কপি করুন</button>
+<p id="status" role="status"></p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const items=[...document.querySelectorAll('[data-en]')];
+items.forEach(e=>e.dataset.bn=e.textContent);
+let en=false;
+const $=id=>document.getElementById(id);
+$('lang').onclick=()=>{en=!en;items.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.bn);document.documentElement.lang=en?'en':'bn';$('lang').textContent=en?'বাংলা':'English';$('status').textContent=''};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('status').textContent=en?'Link copied':'লিংক কপি হয়েছে'}catch{$('status').textContent=(en?'Copy this link: ':'এই লিংকটি কপি করুন: ')+location.href}};
 
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition, tts=window.speechSynthesis;
+let rec=null,run=0,voices=[];
+const t=(b,e)=>en?e:b;
+const loadVoices=()=>{voices=tts?tts.getVoices():[]};
+loadVoices(); if(tts)tts.onvoiceschanged=loadVoices;
+function ui(mode,msg){$('wave').className=mode?'on '+mode:'';$('mic').setAttribute('aria-pressed',mode==='listen');$('state').textContent=msg||''}
+function add(text,me){const p=document.createElement('p');p.textContent=text;if(me)p.className='me';$('log').append(p);$('log').scrollTop=1e6}
+function halt(){run++;if(rec){rec.onend=rec.onresult=rec.onerror=null;rec.abort();rec=null}if(tts)tts.cancel();ui('')}
+const store=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+let sb=null,user=null,busy=false;
+const status=()=>{$('ai').textContent=!sb?t('🔴 AI সংযুক্ত নয়: নিচে সংযোগ দিন','🔴 AI not connected: add the connection below'):!user?t('🟡 লগইন করুন','🟡 Please log in'):t('🟢 লগইন হয়েছে, AI প্রস্তুত','🟢 Logged in, ready for AI')};
+const note=m=>$('auth').textContent=m;
+async function load(){status();$('log').textContent='';$('mem').textContent='';if(!user)return;
+const h=await sb.from('messages').select('role,content').order('id',{ascending:false}).limit(20);
+if(h.error)return note(h.error.message);h.data.reverse().forEach(m=>add(m.content,m.role==='user'));
+const m=await sb.from('memories').select('id,content').order('id');if(m.error)return note(m.error.message);
+m.data.forEach(x=>{const d=document.createElement('div'),s=document.createElement('p'),del=document.createElement('button');s.textContent=x.content;del.textContent=t('মুছুন','Delete');del.onclick=async()=>{const r=await sb.from('memories').delete().eq('id',x.id);r.error?note(r.error.message):load()};d.append(s,del);$('mem').append(d)})}
+function connect(){const u=store('sbUrl'),k=store('sbKey');$('url').value=u;$('key').value=k;
+if(u&&k&&window.supabase)try{sb=window.supabase.createClient(u,k);sb.auth.onAuthStateChange((e,s)=>{const id=s?.user?.id;if(e!=='INITIAL_SESSION'&&id===user?.id)return;user=s?.user||null;setTimeout(load)})}catch(e){note(e.message)}status()}
+$('save').onclick=()=>{const k=$('key').value.trim();if(k.startsWith('sb_secret_'))return note('Secret key নয়, publishable key দিন।');try{localStorage.setItem('sbUrl',$('url').value.trim());localStorage.setItem('sbKey',k);location.reload()}catch{note('Browser storage বন্ধ আছে।')}};
+$('login').onclick=async()=>{if(!sb)return note(t('আগে সংযোগ সেভ করুন।','Save the connection first.'));const r=await sb.auth.signInWithOtp({email:$('email').value.trim(),options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});note(r.error?r.error.message:t('ইমেইল দেখুন।','Check your email.'))};
+$('logout').onclick=async()=>{halt();if(sb)await sb.auth.signOut()};
+$('remember').onclick=async()=>{const c=$('note').value.trim();if(!user||!c)return note(t('লগইন করে কিছু লিখুন।','Log in and type something.'));const r=await sb.from('memories').insert({content:c});if(r.error)return note(r.error.message);$('note').value='';load()};
+$('clear').onclick=async()=>{if(!user||!confirm(t('সব চ্যাট মুছবেন?','Delete all chat history?')))return;const r=await sb.from('messages').delete().eq('user_id',user.id);r.error?note(r.error.message):load()};
+async function answer(q,speak){if(!user)return ui('',t('আগে লগইন করুন।','Please log in first.'));
+if(busy)return ui('',t('আগের উত্তর আসছে…','Still waiting for the last reply…'));
+busy=true;const id=++run;add(q,true);ui('',t('ভাবছি…','Thinking…'));
+const {data,error}=await sb.functions.invoke('jarvis-chat',{body:{message:q}});busy=false;
+if(error){let c='';try{c=(await error.context.json()).error}catch{}
+ui('',c==='limit'?t('আজকের সীমা শেষ।','Daily limit reached.'):t('AI উত্তর দেয়নি: ','AI request failed: ')+(c||error.message));return}
+add(data.reply);if(id!==run)return;ui('');if(speak)say(data.reply,id)}
+function say(a,id){if(!tts)return ui('',t('এই ব্রাউজারে ভয়েস আউটপুট নেই।','No speech output in this browser.'));
+const text=a.replace(/```[\s\S]*?```/g,' ').replace(/[*#_`>]/g,''),bn=/[\u0980-\u09FF]/.test(text);
+const parts=text.match(/[^.!?।\n]{1,180}[.!?।\n]?/g)||[];
+const v=voices.find(v=>v.lang.toLowerCase().startsWith(bn?'bn':'en'));
+parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=bn?'bn-BD':'en-US';if(v)u.voice=v;
+u.onstart=()=>{if(id===run)ui('speak',t('বলছি…','Speaking…'))};
+u.onerror=()=>{if(id===run)ui('')};
+if(i===parts.length-1)u.onend=()=>{if(id!==run)return;ui('');if($('loop').checked&&!$('voice').hidden)listen()};
+tts.speak(u)})}
+function listen(){halt();
+if(!SR)return ui('',t('এই ব্রাউজারে ভয়েস চেনা যায় না। Android-এ Chrome দিয়ে খুলুন, অথবা টেক্সট ব্যবহার করুন।','Speech recognition is unavailable. Open in Chrome on Android, or use text.'));
+if(!window.isSecureContext)return ui('',t('মাইক্রোফোনের জন্য HTTPS লিংক থেকে খুলুন।','Open the HTTPS link to use the microphone.'));
+const r=rec=new SR();r.lang=en?'en-US':'bn-BD';r.interimResults=true;r.continuous=false;let done=false,failed=false;
+r.onstart=()=>ui('listen',t('শুনছি…','Listening…'));
+r.onresult=e=>{const res=e.results[e.results.length-1],q=res[0].transcript.trim();$('state').textContent=q;if(res.isFinal&&q&&!done){done=true;r.stop();answer(q,true)}};
+r.onerror=e=>{failed=true;const m={'not-allowed':t('মাইক্রোফোন বন্ধ আছে। ঠিকানা বারের পাশের আইকন থেকে Permissions খুলে Allow করুন।','Microphone blocked. Tap the icon beside the address bar, open Permissions and allow it.'),'no-speech':t('কিছু শুনতে পাইনি। আবার চাপুন।','I heard nothing. Tap again.'),'network':t('ইন্টারনেট সংযোগ পরীক্ষা করুন।','Check your internet connection.'),'audio-capture':t('মাইক্রোফোন পাওয়া যায়নি।','No microphone found.'),'language-not-supported':t('এই ভাষা সমর্থিত নয়।','This language is not supported.')};ui('',m[e.error]||e.error)};
+r.onend=()=>{if(rec===r&&!done&&!failed)ui('')};
+try{r.start()}catch{ui('',t('আবার চেষ্টা করুন।','Please try again.'))}}
+$('mic').onclick=()=>$('mic').getAttribute('aria-pressed')==='true'?halt():listen();
+$('stop').onclick=()=>{$('loop').checked=false;halt()};
+function mode(v){halt();$('voice').hidden=!v;$('typing').hidden=v;$('mv').setAttribute('aria-pressed',v);$('mt').setAttribute('aria-pressed',!v)}
+$('mv').onclick=()=>mode(true);$('mt').onclick=()=>mode(false);
+function send(){const q=$('text').value.trim();if(q){$('text').value='';answer(q,false)}}
+$('send').onclick=send;$('text').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
+$('lang').addEventListener('click',()=>{halt();status()});
+connect();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+</script>
+</body>
+</html>
