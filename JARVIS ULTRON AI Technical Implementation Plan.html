@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width">
+<title>JARVIS ULTRON AI: Technical Implementation Plan</title>
+<style>
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#1f1e1d;background:#fff;overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption{unicode-bidi:plaintext}
+h1,h2,h3,h4,h5,h6{line-height:1.3}
+img{max-width:100%;height:auto}
+.crop{display:inline-block;position:relative;overflow:hidden;max-width:100%}
+.crop img{position:absolute;max-width:none}
+figure{margin:1.5rem 0}
+figcaption{color:#5e5d59;font-size:.875rem}
+[data-align=center]{display:block;margin-inline:auto;text-align:center}
+[data-align=right]{display:block;margin-left:auto;text-align:right}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #d1cfc5;padding:.4rem .6rem;vertical-align:top}
+th{background:#f5f4ed;text-align:start}
+table[data-door-borders] :is(th,td){border-width:0}
+table[data-door-borders=horizontal] :is(th,td){border-block-width:1px}
+pre,code{font-family:ui-monospace,monospace;font-size:.875em;background:#f5f4ed}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{font-size:inherit}
+blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid #d1cfc5}
+li>p{margin:.25rem 0}
+li[data-checked]{list-style:none}
+li[data-checked]>:is(p,h1,h2,h3,h4,h5,h6):first-child{display:inline}
+mark{background:#fde5b4}
+mark[data-color=green]{background:#c7eac5}
+mark[data-color=blue]{background:#cfe2f9}
+mark[data-color=pink]{background:#f7d3e0}
+mark[data-color=purple]{background:#e0dcf8}
+mark[data-color=grey]{background:#e1e1de}
+mark[data-color=red]{background:#f9bebe}
+mark[data-color=orange]{background:#f7d9ca}
+mark[data-color=teal]{background:#bfeee5}
+[data-bg-deep]{color-scheme:dark;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-bg-deep] a[href]{color:light-dark(#00e,#9dc8f7)}
+[data-bg-deep] code{background:#fff3;background:light-dark(#f5f4ed,#fff3)}
+a mark[data-bg-deep]{text-decoration:underline}
+[data-bg-deep] figcaption{color:inherit}
+[data-bg-deep] :is(pre,:is(mark,th,[data-bg]):not([data-bg-deep])){color-scheme:light;color:#1f1e1d}
+[data-text-color=red]{color:#a42528;color:light-dark(#a42528,#f17778)}
+[data-text-color=yellow]{color:#895902;color:light-dark(#895902,#e49c06)}
+[data-text-color=green]{color:#006c10;color:light-dark(#006c10,#53c556)}
+[data-text-color=teal]{color:#006674;color:light-dark(#006674,#00c2c9)}
+[data-text-color=purple]{color:#5437b8;color:light-dark(#5437b8,#a89af0)}
+[data-text-color=grey]{color:#5e5e5e;color:light-dark(#5e5e5e,#a4a4a4)}
+[data-text-color=orange]{color:#90370f;color:light-dark(#90370f,#f18a59)}
+[data-text-color=pink]{color:#902552;color:light-dark(#902552,#ee7fac)}
+@supports not (color:light-dark(#000,#fff)){[data-bg-deep] [data-text-color]{color:inherit}}
+[data-door-font=sans]{font-family:system-ui}
+[data-door-font=serif]{font-family:Georgia}
+[data-door-font=mono]{font-family:ui-monospace}
+[data-door-font=arial]{font-family:Arial}
+[data-door-font=courier]{font-family:Courier New}
+[data-door-font=georgia]{font-family:Georgia}
+[data-door-font=helvetica]{font-family:Helvetica}
+[data-door-font=times]{font-family:Times New Roman}
+[data-door-font=verdana]{font-family:Verdana}
+</style>
+</head>
+<body>
+<h1 id="jarvis-ultron-ai-technical-implementation-plan">JARVIS ULTRON AI: Technical Implementation Plan</h1>
+<p>Prepared for Utsho Kumar Ghosh · 11 December 2026 · Draft for approval</p>
+<h2 id="status">Status</h2>
+<p><strong>The repository has not been inspected.</strong> A web search did not turn up <code>https-utshoghosh.github.io</code>. Everything about existing code is therefore unverified, and no file has been changed. Send the full repository URL (it must be public to be read from here) or upload a ZIP of it.</p>
+<p>Nothing in this plan is built or tested yet.</p>
+<h2 id="decisions-needed-first">Decisions needed first</h2>
+<h3 id="1-hosting">1. Hosting</h3>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">GitHub&#39;s Pages limits</a> say Pages is not intended or allowed for running an online business or commercial SaaS, and should not be used for sensitive transactions such as sending passwords. A multi-user platform with logins runs into this, even though Supabase handles the authentication.</p>
+<p><strong>Recommendation:</strong> keep the public portfolio on GitHub Pages, and deploy the logged-in app from the same repository to a static host that permits this use, such as Cloudflare Pages (check its current terms before committing). The repository name and portfolio address stay as they are.</p>
+<h3 id="2-base-path">2. Base path</h3>
+<p>Unless your GitHub username is literally <code>https-utshoghosh</code>, this repository is a project site, served from <code>/https-utshoghosh.github.io/</code>. Vite&#39;s <code>base</code> and the router must match. The name looks like a pasted web address, but it stays unchanged as you asked.</p>
+<h3 id="3-supabase-plan">3. Supabase plan</h3>
+<p>The free plan is fine for development. For real users, budget for a paid plan: free projects pause after about a week of inactivity and have no automatic backups. AI model calls are billed separately.</p>
+<h2 id="architecture">Architecture</h2>
+<pre><code>Browser (React + TypeScript)
+   |  user session token
+   v
+Supabase Auth ── Postgres (RLS) ── Storage
+   |
+   v
+Edge Functions: auth check, quota, tool permissions
+   |                    |
+   v                    v
+AI model API       Job queue + scheduler</code></pre>
+<ul><li><p>The browser holds only the public Supabase key. Model, search and email keys live in Edge Function secrets.</p></li><li><p>The model never touches the database directly. It requests a named tool, and the server checks the user&#39;s permission before running it.</p></li><li><p>Sensitive actions create an approval request. Nothing runs until a person approves it, and the result is recorded from the real response.</p></li><li><p>Edge Functions have <a href="https://supabase.com/docs/guides/functions/limits">tight limits</a> (150 s on Free, 400 s on paid, 2 s CPU). Agent runs are therefore saved as small resumable steps in a queue.</p></li></ul>
+<h3 id="code-layout">Code layout</h3>
+<pre><code>src/
+  app/         routing, providers
+  features/    auth, admin, chat, planner, agents,
+               projects, business, portfolio, automation
+  components/  shared UI
+  lib/         Supabase client, i18n, validation
+supabase/
+  migrations/  schema and RLS
+  functions/   chat, agent-runner, approvals, scheduler</code></pre>
+<h2 id="database-and-access-control">Database and access control</h2>
+<table><thead><tr><th>Group</th><th>Tables</th></tr></thead><tbody><tr><td>Identity</td><td>profiles, user_roles</td></tr><tr><td>Work</td><td>projects, tasks, goals, documents</td></tr><tr><td>AI</td><td>conversations, messages, ai_memories, ai_agents, agent_runs</td></tr><tr><td>Business</td><td>business_records, transactions</td></tr><tr><td>Operations</td><td>notifications, automations, automation_logs, system_settings, audit_logs</td></tr></tbody></table>
+<p>Proposed additions: <code>teams</code>, <code>team_members</code>, <code>clients</code>, <code>approval_requests</code>, <code>ai_usage</code> and <code>portfolio_content</code>.</p>
+<ul><li><p>Every user-owned row carries an owner or team ID, indexed and enforced by RLS.</p></li><li><p>Users cannot write to <code>user_roles</code>. The first Super Admin is set once by a server-side migration, and that account requires two-factor login.</p></li><li><p><code>audit_logs</code> is append-only for the application.</p></li><li><p>Long-term memory uses <code>pgvector</code>, filtered by owner before any similarity search. Users can view and delete their memories.</p></li></ul>
+<h2 id="ai-design">AI design</h2>
+<ul><li><p>The Mastermind Agent plans, delegates to specialists, checks their output and writes one report.</p></li><li><p>Start with three agents (Mastermind, Research, Project Manager). Add the other six as configurations with their own prompts and allowed tools.</p></li><li><p>Each run has a step limit, a cost limit and an execution log. Each user has a monthly quota.</p></li><li><p>Uploaded documents and web pages are treated as untrusted data, so instructions hidden in them cannot trigger tools.</p></li><li><p>Web research needs a search API. Finance analysis reads and reports only.</p></li><li><p>Browser speech recognition varies for Bengali. Test it early and keep a server speech-to-text fallback.</p></li></ul>
+<h2 id="delivery-phases">Delivery phases</h2>
+<p>Security and testing start in Phase 1 rather than waiting for Phase 9, which becomes a hardening review.</p>
+<table><thead><tr><th>Phase</th><th>Delivers</th><th>Done when</th></tr></thead><tbody><tr><td>1</td><td>Foundation, theme, language switch, CI</td><td>Builds and deploys; old pages still work</td></tr><tr><td>2</td><td>Auth, profiles, roles, RLS</td><td>Tests prove users cannot read each other&#39;s data</td></tr><tr><td>3</td><td>Super Admin, audit log</td><td>Normal users are refused by the server</td></tr><tr><td>4</td><td>AI chat, history, quotas</td><td>Real streamed replies in Bengali and English</td></tr><tr><td>5</td><td>Memory, planner, goals</td><td>Memory persists and can be deleted</td></tr><tr><td>6</td><td>Agents, queue, approvals</td><td>A failed or unapproved step never reports success</td></tr><tr><td>7</td><td>Portfolio, projects, business</td><td>Existing portfolio features preserved</td></tr><tr><td>8</td><td>Automation, notifications</td><td>Schedules run; failures are visible</td></tr><tr><td>9</td><td>Security review, performance, restore drill</td><td>No open critical issues</td></tr><tr><td>10</td><td>Production release</td><td>Setup and deployment guide verified</td></tr></tbody></table>
+<p>Work happens on branches, so the live site changes only after you approve a merge.</p>
+<h2 id="preserving-the-current-site">Preserving the current site</h2>
+<ul><li><p>Tag the current state before any change.</p></li><li><p>List every existing page and feature, and use that list as a regression checklist.</p></li><li><p>Keep old addresses working while the React version is built alongside.</p></li><li><p>Give the public portfolio static title and social preview tags, because link crawlers often do not run JavaScript.</p></li></ul>
+<h2 id="what-i-need-from-you">What I need from you</h2>
+<ol><li><p>The repository URL or a ZIP.</p></li><li><p>Approval of the hosting split, or a reason to stay on Pages only.</p></li><li><p>Whether this is personal use or a service you will charge for.</p></li><li><p>Your preferred AI model provider and a monthly budget.</p></li></ol>
+<p>Never paste API keys or passwords into chat. They go directly into Supabase secrets.</p>
+</body>
+</html>
